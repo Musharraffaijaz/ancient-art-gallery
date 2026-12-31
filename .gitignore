@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js & Netlify build artifacts
+/.next/
+/out/
+/build
+/.netlify/
+
+# Environment variables
+.env
+.env*.local
+
+# Debug & OS files
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Large raw media exports kept outside public deploy bundle
+/media-sources/
