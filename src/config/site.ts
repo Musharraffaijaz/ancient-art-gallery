@@ -149,7 +149,7 @@ export const siteConfig = {
         "From Mahabalipuram, India, to spaces and collectors around the world.",
       ctaLabel: "About the Gallery",
       ctaHref: "/our-story",
-      image: "/images/hero/slide-4-mahabalipuram.png",
+      image: "/images/hero/slide-4-mahabalipuram.webp",
       imageAlt:
         "Weathered coastal granite rock-cut monuments overlooking the Bay of Bengal at Mahabalipuram",
     },

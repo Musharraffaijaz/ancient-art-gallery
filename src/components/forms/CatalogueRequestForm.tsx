@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { collections } from "@/data/collections";
 
@@ -9,6 +10,21 @@ interface CatalogueRequestFormProps {
 }
 
 export function CatalogueRequestForm({
+  defaultCollection = "",
+}: CatalogueRequestFormProps) {
+  const searchParams = useSearchParams();
+  const resolvedCollection =
+    searchParams.get("collection") || defaultCollection;
+
+  return (
+    <CatalogueRequestFormFields
+      key={resolvedCollection}
+      defaultCollection={resolvedCollection}
+    />
+  );
+}
+
+function CatalogueRequestFormFields({
   defaultCollection = "",
 }: CatalogueRequestFormProps) {
   const [status, setStatus] = useState<

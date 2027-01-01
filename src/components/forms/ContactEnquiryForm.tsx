@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { siteConfig } from "@/config/site";
 
 interface ContactEnquiryFormProps {
@@ -9,6 +10,23 @@ interface ContactEnquiryFormProps {
 }
 
 export function ContactEnquiryForm({
+  defaultPiece = "",
+  defaultSubject = "",
+}: ContactEnquiryFormProps) {
+  const searchParams = useSearchParams();
+  const resolvedPiece = searchParams.get("piece") || defaultPiece;
+  const resolvedSubject = searchParams.get("subject") || defaultSubject;
+
+  return (
+    <ContactEnquiryFormFields
+      key={`${resolvedPiece}::${resolvedSubject}`}
+      defaultPiece={resolvedPiece}
+      defaultSubject={resolvedSubject}
+    />
+  );
+}
+
+function ContactEnquiryFormFields({
   defaultPiece = "",
   defaultSubject = "",
 }: ContactEnquiryFormProps) {

@@ -13,7 +13,7 @@ This website is built as an editorial gallery showcase and enquiry platform—ne
 - **Typography:** Noto Serif Display + Montserrat (`next/font/google`)
 - **Motion:** Motion (`motion/react`) with full `prefers-reduced-motion` support
 - **Journal CMS:** File-based MDX (`content/journal/*.mdx`) parsed via `gray-matter` and rendered server-side via `next-mdx-remote/rsc` + `remark-gfm`
-- **Deployment & Forms:** Configured for Netlify (`netlify.toml` + `public/__forms.html` for OpenNext / `@netlify/plugin-nextjs` Netlify Forms integration)
+- **Deployment & Forms:** Static Next.js export (`output: "export"` → `out/`) compatible with Netlify (`netlify.toml` + `public/__forms.html` for Netlify Forms), Netlify Drop, Vercel, Cloudflare Pages, GitHub Pages, and standard static web hosts
 
 ---
 
@@ -33,7 +33,7 @@ Visit [http://localhost:3000](http://localhost:3000).
 npm run typecheck
 npm run lint
 npm run build
-npm run start
+npx serve out
 ```
 
 ---
@@ -127,14 +127,18 @@ specifications: {
 
 ---
 
-## Netlify Deployment
+## Netlify & Multi-Platform Deployment
 
-1. Connect the repository to Netlify. Netlify automatically detects Next.js and builds with `npm run build` as configured in `netlify.toml`.
+This site exports cleanly as static HTML/CSS/JS into the `out/` directory (`output: "export"` in `next.config.ts`), so it deploys reliably on **Netlify** (Git-connected or Netlify Drop), **Vercel**, **Cloudflare Pages**, **GitHub Pages**, and standard static servers.
+
+### Netlify (Git Deployment)
+
+1. Connect the repository to Netlify with an empty **Base directory**. Netlify builds `npm run build` and publishes `out/` using `NETLIFY_NEXT_PLUGIN_SKIP = "true"` as configured in `netlify.toml`.
 2. Add environment variables (`NEXT_PUBLIC_SITE_URL`, gallery contact info, etc.) under **Site configuration → Environment variables**.
-3. Enable **Forms** in the Netlify dashboard under **Forms → Usage and configuration → Form detection**. Static schemas in `public/__forms.html` register three forms automatically on deploy:
+3. Enable **Forms** in the Netlify dashboard under **Forms → Usage and configuration → Form detection**. Static schemas in `public/__forms.html` (copied to `out/__forms.html`) register three forms automatically on deploy:
    - `contact-enquiry` (`/contact`)
    - `trade-enquiry` (`/trade`)
    - `catalogue-request` (`/catalogue`)
 4. Configure Netlify Form email notifications to forward submissions to Baba Enterprises' inbox.
 
-> **Local preview note:** In local `next dev` / `next start` mode (outside Netlify Edge), submitting a form returns `405` from the static HTML file and displays an honest error message rather than faking submission success.
+> **Local preview note:** In local preview mode (outside Netlify Edge), submitting a form returns `404`/`405` from the static HTML file and displays an honest error message rather than faking submission success.

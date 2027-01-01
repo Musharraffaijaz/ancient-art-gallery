@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { buildCanonicalUrl } from "@/lib/seo";
 import { collections } from "@/data/collections";
 import { galleryObjects } from "@/data/objects";
 import {
@@ -7,67 +7,68 @@ import {
   getAllJournalCategories,
 } from "@/lib/journal";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/`,
+      url: buildCanonicalUrl("/"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/collections`,
+      url: buildCanonicalUrl("/collections"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/our-story`,
+      url: buildCanonicalUrl("/our-story"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/heritage-craft`,
+      url: buildCanonicalUrl("/heritage-craft"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/journal`,
+      url: buildCanonicalUrl("/journal"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/trade`,
+      url: buildCanonicalUrl("/trade"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/catalogue`,
+      url: buildCanonicalUrl("/catalogue"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
+      url: buildCanonicalUrl("/contact"),
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/privacy-policy`,
+      url: buildCanonicalUrl("/privacy-policy"),
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/terms`,
+      url: buildCanonicalUrl("/terms"),
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -75,14 +76,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const collectionRoutes: MetadataRoute.Sitemap = collections.map((col) => ({
-    url: `${baseUrl}/collections/${col.slug}`,
+    url: buildCanonicalUrl(`/collections/${col.slug}`),
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.85,
   }));
 
   const objectRoutes: MetadataRoute.Sitemap = galleryObjects.map((obj) => ({
-    url: `${baseUrl}/collections/${obj.collectionSlug}/${obj.slug}`,
+    url: buildCanonicalUrl(`/collections/${obj.collectionSlug}/${obj.slug}`),
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.75,
@@ -90,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const journalCategories: MetadataRoute.Sitemap = getAllJournalCategories().map(
     (cat) => ({
-      url: `${baseUrl}/journal/category/${cat.slug}`,
+      url: buildCanonicalUrl(`/journal/category/${cat.slug}`),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,
@@ -99,7 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const journalArticles: MetadataRoute.Sitemap = getAllJournalArticles().map(
     (article) => ({
-      url: `${baseUrl}/journal/${article.slug}`,
+      url: buildCanonicalUrl(`/journal/${article.slug}`),
       lastModified: new Date(article.updatedAt || article.date),
       changeFrequency: "monthly",
       priority: 0.85,

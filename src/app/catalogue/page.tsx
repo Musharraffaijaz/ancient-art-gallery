@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Download, FileText } from "lucide-react";
@@ -15,14 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   image: "/images/hero/slide-3-objects.webp",
 });
 
-interface CataloguePageProps {
-  searchParams: Promise<{ collection?: string }>;
-}
-
-export default async function CataloguePage({
-  searchParams,
-}: CataloguePageProps) {
-  const { collection } = await searchParams;
+export default function CataloguePage() {
   const mainPdf = siteConfig.catalogue.mainPdfUrl?.trim();
   const collectionCatalogues = collections.filter(
     (c) => Boolean(c.cataloguePdf && c.cataloguePdf.trim().length > 0)
@@ -175,7 +169,16 @@ export default async function CataloguePage({
                 Enterprises) will respond directly with the relevant catalogue
                 material.
               </p>
-              <CatalogueRequestForm defaultCollection={collection || ""} />
+              <Suspense
+                fallback={
+                  <div
+                    className="h-[460px] bg-ivory-soft/60 border hairline-border"
+                    aria-hidden="true"
+                  />
+                }
+              >
+                <CatalogueRequestForm />
+              </Suspense>
             </div>
           </div>
         </div>

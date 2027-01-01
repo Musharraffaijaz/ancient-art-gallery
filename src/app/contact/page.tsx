@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
@@ -14,13 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   image: "/images/hero/slide-4-mahabalipuram.webp",
 });
 
-interface ContactPageProps {
-  searchParams: Promise<{ piece?: string; subject?: string }>;
-}
-
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const { piece, subject } = await searchParams;
-
+export default function ContactPage() {
   return (
     <div className="pt-[72px] sm:pt-20">
       {/* Header */}
@@ -221,10 +216,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 catalogue or begin a personal discussion with Ancient Art
                 Gallery.
               </p>
-              <ContactEnquiryForm
-                defaultPiece={piece || ""}
-                defaultSubject={subject || ""}
-              />
+              <Suspense
+                fallback={
+                  <div
+                    className="h-[520px] bg-ivory-soft/60 border hairline-border"
+                    aria-hidden="true"
+                  />
+                }
+              >
+                <ContactEnquiryForm />
+              </Suspense>
             </div>
           </div>
         </div>

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Ancient Art Gallery — Baba Enterprises, Mahabalipuram. Curated Indian heritage art, sculpture, and decorative objects.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

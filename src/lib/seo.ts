@@ -4,7 +4,11 @@ import { siteConfig } from "@/config/site";
 export function buildCanonicalUrl(pathname: string): string {
   const base = siteConfig.siteUrl.replace(/\/$/, "");
   const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  return `${base}${cleanPath === "/" ? "" : cleanPath}`;
+  if (cleanPath === "/") return `${base}/`;
+  const withTrailingSlash = cleanPath.endsWith("/")
+    ? cleanPath
+    : `${cleanPath}/`;
+  return `${base}${withTrailingSlash}`;
 }
 
 export function buildPageMetadata({
