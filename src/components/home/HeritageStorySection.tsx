@@ -18,6 +18,7 @@ export function HeritageStorySection() {
                 src={heritageInspiration.primaryImage}
                 alt={heritageInspiration.primaryImageAlt}
                 fill
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
@@ -58,6 +59,7 @@ export function HeritageStorySection() {
                   src={heritageInspiration.secondaryImage}
                   alt={heritageInspiration.secondaryImageAlt}
                   fill
+                  decoding="async"
                   sizes="(max-width: 640px) 100vw, 30vw"
                   className="object-cover"
                 />

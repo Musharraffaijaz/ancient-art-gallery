@@ -77,12 +77,11 @@ export const siteConfig = {
     logoMark: "",
   },
 
-  // Legally supplied ambient background music configuration.
-  // Place licensed audio at public/audio/eid-aaye-faheem-abdullah.mp3 or set NEXT_PUBLIC_BACKGROUND_AUDIO_SRC.
+  // Ambient background music configuration (trimmed from 2:59 to end at public/audio/bg-sound.mp3).
   audio: {
     src:
       process.env.NEXT_PUBLIC_BACKGROUND_AUDIO_SRC ||
-      "/audio/eid-aaye-faheem-abdullah.mp3",
+      "/audio/bg-sound.mp3",
     title: "Eid Aaye Rache Rache Eidgah Wechwoo Eidgah Wachvoo",
     artist: "Faheem Abdullah",
     defaultVolume: 0.12,
@@ -127,7 +126,7 @@ export const siteConfig = {
       ctaHref: "/heritage-craft",
       image: "/images/hero/slide-2-craftsmanship-2.png",
       imageAlt:
-        "Close-up study of carved Indian stone lotus ornamentation alongside patinated bronze detail",
+        "Artisan hands knotting intricate wool and silk threads on a traditional Indian loom",
     },
     {
       id: "timeless-objects",
@@ -149,7 +148,7 @@ export const siteConfig = {
         "From Mahabalipuram, India, to spaces and collectors around the world.",
       ctaLabel: "About the Gallery",
       ctaHref: "/our-story",
-      image: "/images/hero/slide-4-mahabalipuram.webp",
+      image: "/images/hero/slide-4-mahabalipuram.png",
       imageAlt:
         "Weathered coastal granite rock-cut monuments overlooking the Bay of Bengal at Mahabalipuram",
     },

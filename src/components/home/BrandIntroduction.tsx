@@ -49,6 +49,7 @@ export function BrandIntroduction() {
                 src={brandIntroduction.image}
                 alt={brandIntroduction.imageAlt}
                 fill
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />

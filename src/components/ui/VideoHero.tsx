@@ -28,13 +28,24 @@ export function VideoHero({
 
   return (
     <section className="relative w-full h-[52svh] min-h-[340px] sm:min-h-[420px] max-h-[600px] bg-charcoal text-ivory overflow-hidden flex items-end">
-      {videoSrc && !prefersReducedMotion && !videoError ? (
+      <Image
+        src={posterSrc}
+        alt={posterAlt}
+        fill
+        priority
+        fetchPriority="high"
+        decoding="async"
+        sizes="100vw"
+        className="object-cover"
+      />
+      {videoSrc && !prefersReducedMotion && !videoError && (
         <video
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           loop
           muted
           playsInline
+          preload="metadata"
           poster={posterSrc}
           onError={() => setVideoError(true)}
           aria-label={posterAlt}
@@ -42,14 +53,6 @@ export function VideoHero({
           <source src={videoSrc} type="video/mp4" />
           {videoWebmSrc && <source src={videoWebmSrc} type="video/webm" />}
         </video>
-      ) : (
-        <Image
-          src={posterSrc}
-          alt={posterAlt}
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
       )}
 
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-charcoal/25" />

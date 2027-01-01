@@ -95,9 +95,10 @@ export default function HeritageCraftPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-parchment">
                 <Image
-                  src="/images/hero/slide-4-mahabalipuram.webp"
+                  src="/images/hero/slide-4-mahabalipuram.png"
                   alt="Coastal granite monuments overlooking the Bay of Bengal at dawn"
                   fill
+                  decoding="async"
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
                 />

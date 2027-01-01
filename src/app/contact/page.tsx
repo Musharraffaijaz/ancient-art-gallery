@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Contact Ancient Art Gallery (Baba Enterprises) on Othavadai Street, Mahabalipuram, Tamil Nadu, India for collection enquiries, catalogue requests and international trade correspondence.",
   pathname: "/contact",
-  image: "/images/hero/slide-4-mahabalipuram.webp",
+  image: "/images/hero/slide-4-mahabalipuram.png",
 });
 
 export default function ContactPage() {

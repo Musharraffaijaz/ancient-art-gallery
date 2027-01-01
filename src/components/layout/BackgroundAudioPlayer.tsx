@@ -11,6 +11,9 @@ interface BackgroundAudioPlayerProps {
   audioAvailable: boolean;
 }
 
+const PAUSED_STORAGE_KEY = "aag_bg_audio_paused";
+const MUTED_STORAGE_KEY = "aag_bg_audio_muted";
+
 export function BackgroundAudioPlayer({
   src,
   title,
@@ -19,6 +22,8 @@ export function BackgroundAudioPlayer({
   audioAvailable,
 }: BackgroundAudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const asideRef = useRef<HTMLElement | null>(null);
+  const userPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [needsUserClick, setNeedsUserClick] = useState(false);
@@ -33,7 +38,56 @@ export function BackgroundAudioPlayer({
     audio.volume = clampedVolume;
     audio.loop = true;
 
+    try {
+      userPausedRef.current =
+        window.sessionStorage.getItem(PAUSED_STORAGE_KEY) === "1";
+      const storedMuted =
+        window.sessionStorage.getItem(MUTED_STORAGE_KEY) === "1";
+      if (storedMuted) {
+        audio.muted = true;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing modes.
+    }
+
+    if (userPausedRef.current) {
+      return;
+    }
+
     let cancelled = false;
+    let listenersAttached = false;
+
+    const removeInteractionListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      window.removeEventListener("pointerdown", handleFirstInteraction, true);
+      window.removeEventListener("keydown", handleFirstInteraction, true);
+      window.removeEventListener("touchstart", handleFirstInteraction, true);
+    };
+
+    const handleFirstInteraction = (event: Event) => {
+      if (cancelled || userPausedRef.current) {
+        removeInteractionListeners();
+        return;
+      }
+      if (asideRef.current?.contains(event.target as Node)) {
+        return;
+      }
+      const el = audioRef.current;
+      if (!el) return;
+      el.volume = clampedVolume;
+      el.play()
+        .then(() => {
+          if (!cancelled) {
+            setIsPlaying(true);
+            setNeedsUserClick(false);
+            removeInteractionListeners();
+          }
+        })
+        .catch(() => {
+          // Keep awaiting a direct Play click if browser still rejects playback.
+        });
+    };
 
     const attemptAutoplay = async () => {
       try {
@@ -43,18 +97,38 @@ export function BackgroundAudioPlayer({
           setNeedsUserClick(false);
         }
       } catch {
-        // Browser autoplay policy blocked unmuted playback; let user start cleanly in one click.
+        // Browser blocked unmuted autoplay before gesture: start cleanly on first page interaction.
         if (!cancelled) {
           setIsPlaying(false);
           setNeedsUserClick(true);
+          listenersAttached = true;
+          window.addEventListener("pointerdown", handleFirstInteraction, {
+            capture: true,
+            passive: true,
+          });
+          window.addEventListener("keydown", handleFirstInteraction, {
+            capture: true,
+            passive: true,
+          });
+          window.addEventListener("touchstart", handleFirstInteraction, {
+            capture: true,
+            passive: true,
+          });
         }
       }
     };
 
-    attemptAutoplay();
+    // Defer autoplay attempt slightly so hero image and critical styles paint first.
+    const startTimer = window.setTimeout(() => {
+      if (!cancelled && !userPausedRef.current) {
+        void attemptAutoplay();
+      }
+    }, 150);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(startTimer);
+      removeInteractionListeners();
     };
   }, [audioAvailable, src, defaultVolume]);
 
@@ -68,6 +142,12 @@ export function BackgroundAudioPlayer({
     if (!audio) return;
 
     if (audio.paused) {
+      userPausedRef.current = false;
+      try {
+        window.sessionStorage.removeItem(PAUSED_STORAGE_KEY);
+      } catch {
+        // Ignore storage access errors.
+      }
       try {
         audio.volume = Math.min(0.15, Math.max(0.1, defaultVolume));
         await audio.play();
@@ -78,6 +158,12 @@ export function BackgroundAudioPlayer({
         setNeedsUserClick(true);
       }
     } else {
+      userPausedRef.current = true;
+      try {
+        window.sessionStorage.setItem(PAUSED_STORAGE_KEY, "1");
+      } catch {
+        // Ignore storage access errors.
+      }
       audio.pause();
       setIsPlaying(false);
     }
@@ -89,10 +175,20 @@ export function BackgroundAudioPlayer({
     const nextMuted = !audio.muted;
     audio.muted = nextMuted;
     setIsMuted(nextMuted);
+    try {
+      if (nextMuted) {
+        window.sessionStorage.setItem(MUTED_STORAGE_KEY, "1");
+      } else {
+        window.sessionStorage.removeItem(MUTED_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage access errors.
+    }
   }, []);
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Gallery ambient music player"
       className="fixed z-30 bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-6 sm:right-6 flex flex-col items-end gap-2 font-sans"
     >
@@ -101,9 +197,13 @@ export function BackgroundAudioPlayer({
           ref={audioRef}
           src={src}
           loop
-          preload="metadata"
+          preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
+          onVolumeChange={() => {
+            const el = audioRef.current;
+            if (el) setIsMuted(el.muted);
+          }}
         />
       )}
 

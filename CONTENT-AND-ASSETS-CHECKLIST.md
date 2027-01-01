@@ -29,12 +29,12 @@ Current files in `public/images/hero/` and `public/videos/` are bespoke studio-s
 - [ ] **Slide 1 Video (`public/videos/hero-heritage.mp4`):** Replace with compressed 1080p silent looping gallery/stonework film (target < 4 MB MP4, plus `.webp` poster image `public/images/hero/slide-1-heritage.webp`).
 - [ ] **Hero Slides 1–4 (`1920×1080` or `2400×1350`, landscape 16:9):**
   - `slide-1-heritage.webp` — Monumental Indian heritage/stone architectural scene
-  - `slide-2-craftsmanship.webp` — Close-up carving / bronze detail
+  - `slide-2-craftsmanship-2.png` — Close-up craftsmanship study
   - `slide-3-objects.webp` — Gallery interior / curated pieces on plinths
-  - `slide-4-mahabalipuram.webp` — Mahabalipuram architectural / coastal gallery context
+  - `slide-4-mahabalipuram.png` — Mahabalipuram architectural / coastal gallery context
 
 ## 4B. Background Music Asset (Required Before Audio Playback Activates)
-- [ ] **Legally Licensed Track:** Supply an officially licensed MP3/audio file for *"Eid Aaye Rache Rache Eidgah Wechwoo Eidgah Wachvoo"* by Faheem Abdullah and place it at `public/audio/eid-aaye-faheem-abdullah.mp3` (or set `NEXT_PUBLIC_BACKGROUND_AUDIO_SRC`). The audio player (`BackgroundAudioPlayer`) automatically activates low-volume (12%) playback with discreet Play/Pause and Mute/Unmute controls once supplied.
+- [ ] **Legally Licensed Track:** Supply an officially licensed MP3/audio file at `public/audio/bg-sound.mp3` (or set `NEXT_PUBLIC_BACKGROUND_AUDIO_SRC`). The audio player (`BackgroundAudioPlayer`) automatically activates low-volume (12%) looping playback with discreet Play/Pause and Mute/Unmute controls once supplied.
 
 ## 5. Business & Editorial Photographs
 Replace provisional images in `public/images/editorial/`:

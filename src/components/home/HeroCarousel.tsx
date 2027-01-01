@@ -45,6 +45,19 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion, isPaused, total]);
 
+  // Lazily warm only the upcoming slide image so transitions stay instant without hurting initial LCP.
+  useEffect(() => {
+    if (total <= 1) return;
+    const nextSlide = slides[(activeIndex + 1) % total];
+    if (!nextSlide?.image) return;
+    const timer = window.setTimeout(() => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = nextSlide.image;
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, slides, total]);
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
@@ -74,6 +87,19 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
   const isGifSource = Boolean(
     currentSlide.video && /\.gif$/i.test(currentSlide.video)
   );
+  const slideImage = (
+    <Image
+      src={currentSlide.image}
+      alt={currentSlide.imageAlt}
+      fill
+      priority={activeIndex === 0}
+      fetchPriority={activeIndex === 0 ? "high" : "auto"}
+      loading="eager"
+      decoding="async"
+      sizes="100vw"
+      className="object-cover"
+    />
+  );
 
   return (
     <section
@@ -98,43 +124,47 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
           className="absolute inset-0"
         >
           {currentSlide.video && !prefersReducedMotion && !hasVideoFailed ? (
-            isGifSource ? (
-              /* Fallback img support if an animated GIF is configured */
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={currentSlide.video}
-                alt={currentSlide.imageAlt}
-                className="w-full h-full object-cover"
-                onError={() =>
-                  setFailedVideos((prev) => ({
-                    ...prev,
-                    [currentSlide.id]: true,
-                  }))
-                }
-              />
-            ) : (
-              <video
-                key={currentSlide.video}
-                className="w-full h-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={currentSlide.image}
-                onError={() =>
-                  setFailedVideos((prev) => ({
-                    ...prev,
-                    [currentSlide.id]: true,
-                  }))
-                }
-                aria-label={currentSlide.imageAlt}
-              >
-                {currentSlide.videoWebm && (
-                  <source src={currentSlide.videoWebm} type="video/webm" />
-                )}
-                <source src={currentSlide.video} type="video/mp4" />
-              </video>
-            )
+            <div className="relative w-full h-full">
+              {slideImage}
+              {isGifSource ? (
+                /* Fallback img support if an animated GIF is configured */
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={currentSlide.video}
+                  alt={currentSlide.imageAlt}
+                  className="relative w-full h-full object-cover"
+                  onError={() =>
+                    setFailedVideos((prev) => ({
+                      ...prev,
+                      [currentSlide.id]: true,
+                    }))
+                  }
+                />
+              ) : (
+                <video
+                  key={currentSlide.video}
+                  className="relative w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster={currentSlide.image}
+                  onError={() =>
+                    setFailedVideos((prev) => ({
+                      ...prev,
+                      [currentSlide.id]: true,
+                    }))
+                  }
+                  aria-label={currentSlide.imageAlt}
+                >
+                  {currentSlide.videoWebm && (
+                    <source src={currentSlide.videoWebm} type="video/webm" />
+                  )}
+                  <source src={currentSlide.video} type="video/mp4" />
+                </video>
+              )}
+            </div>
           ) : (
             <motion.div
               initial={prefersReducedMotion ? false : { scale: 1.04 }}
@@ -142,15 +172,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               transition={{ duration: 7.5, ease: "easeOut" }}
               className="relative w-full h-full"
             >
-              <Image
-                src={currentSlide.image}
-                alt={currentSlide.imageAlt}
-                fill
-                priority
-                loading="eager"
-                sizes="100vw"
-                className="object-cover"
-              />
+              {slideImage}
             </motion.div>
           )}
 

@@ -24,6 +24,7 @@ export function TradePartnersSection() {
                 src={tradeSection.image}
                 alt={tradeSection.imageAlt}
                 fill
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />

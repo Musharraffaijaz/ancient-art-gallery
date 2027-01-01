@@ -11,7 +11,7 @@ import "./globals.css";
 
 const notoSerifDisplay = Noto_Serif_Display({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-noto-serif",
   display: "swap",
@@ -19,7 +19,7 @@ const notoSerifDisplay = Noto_Serif_Display({
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500"],
   variable: "--font-montserrat",
   display: "swap",
 });

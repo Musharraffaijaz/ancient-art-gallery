@@ -61,11 +61,11 @@ See [`.env.example`](.env.example). Configure these in Netlify Site Settings (or
 | `NEXT_PUBLIC_SOCIAL_PINTEREST` | Optional Pinterest profile URL. |
 | `NEXT_PUBLIC_MAIN_CATALOGUE_PDF` | Path or URL to the main PDF catalogue (e.g. `/catalogues/ancient-art-gallery-catalogue.pdf`). Leave empty to show "Request Our Catalogue" until supplied. |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | Optional custom form submission endpoint; defaults to `/__forms.html` for Netlify Forms. |
-| `NEXT_PUBLIC_BACKGROUND_AUDIO_SRC` | Optional path or URL to the legally supplied ambient background track (defaults to `/audio/eid-aaye-faheem-abdullah.mp3`). |
+| `NEXT_PUBLIC_BACKGROUND_AUDIO_SRC` | Optional path or URL to the ambient background track (defaults to `/audio/bg-sound.mp3`). |
 
 ### Background Music Setup
 The persistent audio controller ([BackgroundAudioPlayer.tsx](src/components/layout/BackgroundAudioPlayer.tsx)) plays at low ambient volume (`12%`) across page transitions without restarting, respects browser autoplay policies, and provides discreet play/pause and mute/unmute controls:
-1. Place the legally licensed MP3 file for *"Eid Aaye Rache Rache Eidgah Wechwoo Eidgah Wachvoo"* by Faheem Abdullah at `public/audio/eid-aaye-faheem-abdullah.mp3` (or configure `NEXT_PUBLIC_BACKGROUND_AUDIO_SRC`).
+1. Place the licensed MP3 file at `public/audio/bg-sound.mp3` (or configure `NEXT_PUBLIC_BACKGROUND_AUDIO_SRC`).
 2. Rebuild/deploy—playback automatically enables once the file is present.
 
 ---
